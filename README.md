@@ -14,13 +14,14 @@ corresponds to a module.
 - `week07/` — Functions: calculate tax, apply discounts, and compute final price
 - `week10/` — Lists, tuples, inventory, and sales exercises
 - `week11/` — Dictionary-based customer and pricing exercises
+- `week12/` — Read sales data from a CSV and write a cleaned report
 
 ## How to Run
 
 Open a terminal in the repository and run:
 
 ```powershell
-python week11/lab11NEW.py
+python week12/csv_practice.py
 ```
 
 ## Reflection
