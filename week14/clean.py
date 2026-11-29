@@ -34,7 +34,7 @@ df.info()
 print(df.isnull().sum())
 
 
-print("\n--- Exercise 2 ---")
+print("--- Exercise 2 ---")
 df.columns = (
     df.columns.str.strip()
     .str.lower()
@@ -42,7 +42,7 @@ df.columns = (
 )
 print(df.columns.tolist())
 
-print("\n--- Exercise 3 ---")
+print("--- Exercise 3 ---")
 shape_before = df.shape
 
 
@@ -57,7 +57,7 @@ for column in df.select_dtypes(include="number").columns:
 
 print(df.isnull().sum())
 
-print("\n--- Exercise 4 ---")
+print("--- Exercise 4 ---")
 parsed_dates = pd.to_datetime(df["order_date"], errors="coerce")
 print(f"Dates converted to NaT: {int(parsed_dates.isna().sum())}")
 
@@ -76,14 +76,14 @@ df["quantity_sold"] = df["quantity_sold"].round().astype(int)
 df["revenue"] = (df["unit_price"] * df["quantity_sold"]).round(2)
 print(df.dtypes)
 
-print("\n--- Exercise 5 ---")
+print("--- Exercise 5 ---")
 duplicate_count = int(df.duplicated().sum())
 print(f"Duplicate rows: {duplicate_count}")
 if duplicate_count:
     df = df.drop_duplicates().copy()
 print(f"Shape after removing duplicates: {df.shape}")
 
-print("\n--- Exercise 6 ---")
+print("--- Exercise 6 ---")
 print(df.describe())
 
 
@@ -92,14 +92,14 @@ print(f"Rows with placeholder quantity 9,999: {placeholder_count}")
 df = df.loc[df["quantity_sold"] != 9999].copy()
 print(f"Shape after removing placeholder quantities: {df.shape}")
 
-print("\n--- Exercise 7 ---")
+print("--- Exercise 7 ---")
 df.to_csv(OUTPUT_FILE, index=False)
 print(f"Saved {OUTPUT_FILE}")
 
-print("\nReload without date parsing:")
+print("Reload without date parsing:")
 reloaded = pd.read_csv(OUTPUT_FILE)
 reloaded.info()
 
-print("\nReload with order_date parsed:")
+print("Reload with order_date parsed:")
 reloaded_with_dates = pd.read_csv(OUTPUT_FILE, parse_dates=["order_date"])
 reloaded_with_dates.info()
