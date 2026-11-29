@@ -15,6 +15,7 @@ corresponds to a module.
 - `week10/` — Lists, tuples, inventory, and sales exercises
 - `week11/` — Dictionary-based customer and pricing exercises
 - `week12/` — Read sales data from a CSV and write a cleaned report
+- `week13/` — Load and explore retail sales data with pandas
 
 ## How to Run
 
@@ -22,6 +23,7 @@ Open a terminal in the repository and run:
 
 ```powershell
 python week12/csv_practice.py
+py -3.13 week13/explore.py
 ```
 
 ## Reflection
